@@ -1,0 +1,120 @@
+import { useState, useEffect } from 'react';
+import { supabase, EventDetails } from './lib/supabase';
+import FloatingParticles from './components/FloatingParticles';
+import HeroSection from './components/HeroSection';
+import StickyCountdown from './components/StickyCountdown';
+import AboutSection from './components/AboutSection';
+import EventDetailsSection from './components/EventDetailsSection';
+import ActivitiesSection from './components/ActivitiesSection';
+import RegistrationSection from './components/RegistrationSection';
+import MusicPlayer from './components/MusicPlayer';
+import Footer from './components/Footer';
+
+function App() {
+  const [eventData, setEventData] = useState<EventDetails | null>(null);
+  const [showHero, setShowHero] = useState(true);
+  const [showStickyCountdown, setShowStickyCountdown] = useState(false);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    fetchEventData();
+  }, []);
+
+  const fetchEventData = async () => {
+    try {
+      const { data, error } = await supabase
+        .from('event_details')
+        .select('*')
+        .eq('is_active', true)
+        .maybeSingle();
+
+      if (error) throw error;
+
+      if (data) {
+        setEventData(data);
+        document.title = data.event_name;
+      }
+    } catch (error) {
+      console.error('Error fetching event data:', error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleHeroAnimationComplete = () => {
+    setShowHero(false);
+    setShowStickyCountdown(true);
+  };
+
+  if (loading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-purple-50 to-white">
+        <div className="text-center">
+          <div className="w-16 h-16 border-4 border-purple-600 border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
+          <p className="text-purple-600 font-light">Loading...</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (!eventData) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-purple-50 to-white">
+        <div className="text-center">
+          <p className="text-purple-600">No event data available</p>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="relative min-h-screen bg-white overflow-x-hidden">
+      <FloatingParticles />
+
+      {showHero && (
+        <HeroSection
+          eventDate={eventData.event_date}
+          onAnimationComplete={handleHeroAnimationComplete}
+        />
+      )}
+
+      <StickyCountdown
+        eventDate={eventData.event_date}
+        isVisible={showStickyCountdown}
+      />
+
+      <main className={`relative transition-opacity duration-1000 ${showHero ? 'opacity-0' : 'opacity-100'}`}>
+        <div className="pt-20">
+          <AboutSection
+            description={eventData.description}
+            scriptureReference={eventData.scripture_reference}
+          />
+
+          <EventDetailsSection
+            eventDate={eventData.event_date}
+            locationName={eventData.location_name}
+            locationAddress={eventData.location_address}
+            locationLat={eventData.location_lat}
+            locationLng={eventData.location_lng}
+          />
+
+          <ActivitiesSection activities={eventData.activities} />
+
+          <RegistrationSection
+            eventName={eventData.event_name}
+            eventDate={eventData.event_date}
+            locationName={eventData.location_name}
+            locationAddress={eventData.location_address}
+            registrationUrl={eventData.registration_url}
+          />
+
+          <Footer />
+        </div>
+      </main>
+
+      <MusicPlayer />
+    </div>
+  );
+}
+
+export default App;
