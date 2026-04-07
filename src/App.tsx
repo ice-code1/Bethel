@@ -9,6 +9,7 @@ import ActivitiesSection from './components/ActivitiesSection';
 import RegistrationSection from './components/RegistrationSection';
 import MusicPlayer from './components/MusicPlayer';
 import Footer from './components/Footer';
+import SponsorshipSection from './components/Sponsorship';
 
 function App() {
   const [eventData, setEventData] = useState<EventDetails | null>(null);
@@ -99,6 +100,10 @@ function App() {
           />
 
           <ActivitiesSection activities={eventData.activities} />
+
+          <SponsorshipSection
+            sponsorshipUrl="https://docs.google.com/forms/d/e/YOUR_FORM_LINK"
+          />
 
           <RegistrationSection
             eventName={eventData.event_name}

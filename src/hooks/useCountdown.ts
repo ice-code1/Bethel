@@ -7,9 +7,11 @@ interface TimeLeft {
   seconds: number;
 }
 
-export function useCountdown(targetDate: string): TimeLeft {
+export function useCountdown(): TimeLeft {
+  const TARGET_DATE = new Date('2026-05-15T07:00:00'); // 👈 change this
+
   const calculateTimeLeft = (): TimeLeft => {
-    const difference = new Date(targetDate).getTime() - new Date().getTime();
+    const difference = TARGET_DATE.getTime() - new Date().getTime();
 
     if (difference > 0) {
       return {
@@ -31,7 +33,7 @@ export function useCountdown(targetDate: string): TimeLeft {
     }, 1000);
 
     return () => clearInterval(timer);
-  }, [targetDate]);
+  }, []);
 
   return timeLeft;
 }

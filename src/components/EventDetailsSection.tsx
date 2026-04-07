@@ -53,7 +53,7 @@ export default function EventDetailsSection({
                   </div>
                   <div>
                     <h3 className="text-lg font-semibold text-purple-900 mb-1">Date</h3>
-                    <p className="text-gray-700">{formattedDate}</p>
+                    <p className="text-gray-700">Friday, May 15, 2026</p>
                   </div>
                 </div>
               </div>
