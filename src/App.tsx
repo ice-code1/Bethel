@@ -58,15 +58,24 @@ function App() {
     );
   }
 
-  if (!eventData) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-purple-50 to-white">
-        <div className="text-center">
-          <p className="text-purple-600">No event data available</p>
-        </div>
-      </div>
-    );
-  }
+      const fallbackData: EventDetails = {
+      event_name: "Bethel Camp",
+      event_date: "2026-08-15T09:00:00+01:00",
+      description: "A powerful gathering of prayer and intercession.",
+      scripture_reference: "Genesis 28:12",
+      location_name: "RCCG Redemption Camp Old Auditorium",
+      location_address: "Redemption City, Ogun State, Nigeria",
+      location_lat: 6.8026269,
+      location_lng: 3.4481681,
+      activities: [
+        { name: "Prayer", description: "Deep intercession sessions" },
+        { name: "Worship", description: "Atmosphere of worship" },
+      ],
+      registration_url: "#",
+      is_active: true,
+    };
+
+    const data = eventData || fallbackData;
 
   return (
     <div className="relative min-h-screen bg-white overflow-x-hidden">
@@ -74,43 +83,43 @@ function App() {
 
       {showHero && (
         <HeroSection
-          eventDate={eventData.event_date}
+          eventDate={data.event_date}
           onAnimationComplete={handleHeroAnimationComplete}
         />
       )}
 
       <StickyCountdown
-        eventDate={eventData.event_date}
+        eventDate={data.event_date}
         isVisible={showStickyCountdown}
       />
 
       <main className={`relative transition-opacity duration-1000 ${showHero ? 'opacity-0' : 'opacity-100'}`}>
         <div className="pt-20">
           <AboutSection
-            description={eventData.description}
-            scriptureReference={eventData.scripture_reference}
+            description={data.description}
+            scriptureReference={data.scripture_reference}
           />
 
           <EventDetailsSection
-            eventDate={eventData.event_date}
-            locationName={eventData.location_name}
-            locationAddress={eventData.location_address}
-            locationLat={eventData.location_lat}
-            locationLng={eventData.location_lng}
+            eventDate={data.event_date}
+            locationName={data.location_name}
+            locationAddress={data.location_address}
+            locationLat={data.location_lat}
+            locationLng={data.location_lng}
           />
 
-          <ActivitiesSection activities={eventData.activities} />
+          <ActivitiesSection activities={data.activities} />
 
           <SponsorshipSection
             sponsorshipUrl="https://docs.google.com/forms/d/e/YOUR_FORM_LINK"
           />
 
           <RegistrationSection
-            eventName={eventData.event_name}
-            eventDate={eventData.event_date}
-            locationName={eventData.location_name}
-            locationAddress={eventData.location_address}
-            registrationUrl={eventData.registration_url}
+            eventName={data.event_name}
+            eventDate={data.event_date}
+            locationName={data.location_name}
+            locationAddress={data.location_address}
+            registrationUrl={data.registration_url}
           />
 
           <Footer />
