@@ -40,7 +40,7 @@ export default function HeroSection({ eventDate, onAnimationComplete }: HeroSect
           <div className="inline-block relative">
             <div className="absolute inset-0 bg-gradient-to-r from-purple-600 to-purple-400 blur-2xl opacity-30 animate-pulse"></div>
             <h1 className="relative text-6xl md:text-8xl font-bold bg-gradient-to-r from-purple-700 via-purple-600 to-purple-800 bg-clip-text text-transparent">
-              BETHEL
+              BETHEL HANGOUT
             </h1>
           </div>
           <p className="mt-4 text-xl md:text-2xl text-purple-900 font-light tracking-wide">

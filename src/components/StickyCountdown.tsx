@@ -16,7 +16,7 @@ export default function StickyCountdown({ eventDate, isVisible }: StickyCountdow
 
             {/* Left */}
             <div className="flex items-center gap-2">
-              <span className="text-xl font-bold tracking-wider">BETHEL</span>
+              <span className="text-xl font-bold tracking-wider">BETHEL <i> Hangout </i> </span>
               <span className="hidden md:inline text-sm opacity-75">
                 Travail Intercessors Camp
               </span>
